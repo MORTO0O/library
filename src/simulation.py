@@ -1,6 +1,6 @@
 import random
-from entities import Book
-from library import Library
+from .entities import Book
+from .library import Library
 
 TITLES = ["Война и мир", "1984", "Му-му", "Гарри Поттер", "Колобок"]
 AUTHORS = ["Толстой", "Оруэлл", "Тургенев", "Роулинг", "Народ"]

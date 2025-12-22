@@ -1,4 +1,4 @@
-from my_collections import BookCollection, IndexDict
+from .my_collections import BookCollection, IndexDict
 
 class Library:
     def __init__(self):
