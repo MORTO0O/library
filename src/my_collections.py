@@ -11,7 +11,7 @@ class BookCollection:
         if book in self.inner_list:
             self.inner_list.remove(book)
 
-    # Магические методы, чтобы работало len(), for, []
+    # Магические методы
     def __iter__(self):
         return iter(self.inner_list)
 

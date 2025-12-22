@@ -46,6 +46,6 @@
 
 2. Запуск тестов:
 ```bash
-  python -m unittest tests/test_library.py -v
+  python -m unittest tests/test.py -v
 ```
 Проверит добавление, удаление, поиск и работу коллекций.
