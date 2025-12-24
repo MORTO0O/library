@@ -2,16 +2,16 @@ from .my_collections import BookCollection, IndexDict
 
 class Library:
     def __init__(self):
-        self.books = BookCollection()   # Список всех книг
-        self.indices = IndexDict()      # Быстрый поиск
+        self.books = BookCollection()
+        self.indices = IndexDict()
 
-    def add_book(self, book):
-        self.books.add(book)
-        self.indices.add_book(book)
+    def add_book(self, item):
+        self.books.add(item)
+        self.indices.add_item(item)
 
-    def remove_book(self, book):
-        self.books.remove(book)
-        self.indices.remove_book(book)
+    def remove_book(self, item):
+        self.books.remove(item)
+        self.indices.remove_item(item)
 
     def find_by_author(self, author):
         return self.indices.search_author(author)

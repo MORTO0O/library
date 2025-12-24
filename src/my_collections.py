@@ -1,17 +1,15 @@
 class BookCollection:
     """Пользовательский список (композиция)."""
-
     def __init__(self):
         self.inner_list = []
 
-    def add(self, book):
-        self.inner_list.append(book)
+    def add(self, item):
+        self.inner_list.append(item)
 
-    def remove(self, book):
-        if book in self.inner_list:
-            self.inner_list.remove(book)
+    def remove(self, item):
+        if item in self.inner_list:
+            self.inner_list.remove(item)
 
-    # Магические методы
     def __iter__(self):
         return iter(self.inner_list)
 
@@ -27,50 +25,48 @@ class BookCollection:
 
 class IndexDict:
     """Пользовательский словарь для индексов."""
-
     def __init__(self):
-        # Три отдельных словаря для удобства
-        self.by_isbn = {}  # Один к одному
-        self.by_author = {}  # Один ко многим
-        self.by_year = {}  # Один ко многим
+        self.by_isbn = {}
+        self.by_author = {}
+        self.by_year = {}
 
-    def add_book(self, book):
-        # 1. Индекс по ISBN
-        self.by_isbn[book.isbn] = book
+    def add_item(self, item):
+        # Индексируем ISBN только если он есть (для Книг)
+        if hasattr(item, 'isbn'):
+            self.by_isbn[item.isbn] = item
 
-        # 2. Индекс по Автору (создаем список, если автора нет)
-        if book.author not in self.by_author:
-            self.by_author[book.author] = []
-        self.by_author[book.author].append(book)
+        # Индексируем по Автору
+        if item.author not in self.by_author:
+            self.by_author[item.author] = []
+        self.by_author[item.author].append(item)
 
-        # 3. Индекс по Году
-        if book.year not in self.by_year:
-            self.by_year[book.year] = []
-        self.by_year[book.year].append(book)
+        # Индексируем по Году
+        if item.year not in self.by_year:
+            self.by_year[item.year] = []
+        self.by_year[item.year].append(item)
 
-    def remove_book(self, book):
+    def remove_item(self, item):
         # Удаляем из ISBN
-        if book.isbn in self.by_isbn:
-            del self.by_isbn[book.isbn]
+        if hasattr(item, 'isbn') and item.isbn in self.by_isbn:
+            del self.by_isbn[item.isbn]
 
         # Удаляем из Автора
-        if book.author in self.by_author:
-            books_list = self.by_author[book.author]
-            if book in books_list:
-                books_list.remove(book)
+        if item.author in self.by_author:
+            if item in self.by_author[item.author]:
+                self.by_author[item.author].remove(item)
 
         # Удаляем из Года
-        if book.year in self.by_year:
-            books_list = self.by_year[book.year]
-            if book in books_list:
-                books_list.remove(book)
-
-    # Методы поиска
-    def search_isbn(self, isbn):
-        return self.by_isbn.get(isbn)
+        if item.year in self.by_year:
+            if item in self.by_year[item.year]:
+                self.by_year[item.year].remove(item)
 
     def search_author(self, author):
         return self.by_author.get(author, [])
 
-    def search_year(self, year):
-        return self.by_year.get(year, [])
+    def search_isbn(self, isbn):
+        return self.by_isbn.get(isbn)
+
+    def __getitem__(self, key):
+        if key in self.by_isbn:
+            return self.by_isbn[key]
+        raise KeyError(f"Книга с ISBN {key} не найдена")
